@@ -1,336 +1,339 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shifa Imun</title>
-    <style>
-        /* General styling */
-        body {
-            font-family: 'Arial', sans-serif;
-            margin: 0;
-            padding: 0;
-            background: #f4f4f9;
-            scroll-behavior: smooth;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shifa Imun · Full-Stack Engineer</title>
+<meta name="description" content="Shifa Imun, full-stack engineer at Tower Cloud. React, TypeScript, Next.js, Node.js, Kubernetes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f6f1e8;
+    --card: #fffaf2;
+    --ink: #1d1a16;
+    --muted: #6b6259;
+    --line: #e3d9ca;
+    --accent: #b9532a;
+    --accent-soft: #f3dccd;
+    --ok: #2f7d5b;
+    --ok-soft: #dcefe4;
+    --warn: #b7841c;
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #15120f;
+      --card: #1e1a16;
+      --ink: #f1ebe2;
+      --muted: #a89d90;
+      --line: #332c25;
+      --accent: #e07a4c;
+      --accent-soft: #3a2519;
+      --ok: #5cc195;
+      --ok-soft: #173126;
+      --warn: #e0b24a;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  html, body { overflow-x: hidden; }
+  .hero > *, .grid > *, .two > *, .tools > *, .job > * { min-width: 0; }
+  .console .row span:last-child { text-align: right; overflow-wrap: anywhere; }
+  .btn { max-width: 100%; overflow-wrap: anywhere; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.65 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-        /* Navigation bar */
-        .navbar {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: #333;
-            color: white;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem;
-            z-index: 100;
-        }
+  /* Top bar */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font: 600 1.15rem var(--serif); text-decoration: none; letter-spacing: -0.01em; }
+  .brand span { color: var(--accent); }
+  nav { display: flex; gap: 22px; }
+  nav a { font: 500 0.8rem var(--mono); text-transform: lowercase; text-decoration: none; color: var(--muted); }
+  nav a:hover { color: var(--accent); }
 
-        .nav-logo {
-            font-size: 1.5rem;
-        }
+  /* Hero */
+  .hero { padding: 88px 0 72px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+  .tag { font: 500 0.78rem var(--mono); color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px var(--ok-soft); }
+  h1 {
+    font: 400 clamp(2.4rem, 5.4vw, 4rem)/1.08 var(--serif);
+    letter-spacing: -0.02em; margin: 18px 0 20px;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .lede { color: var(--muted); max-width: 34em; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn {
+    font: 500 0.9rem var(--sans); text-decoration: none;
+    padding: 11px 20px; border-radius: 999px; border: 1px solid var(--ink);
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:hover { transform: translateY(-1px); }
 
-        .nav-links {
-            list-style: none;
-            display: flex;
-        }
+  /* Provisioning console */
+  .console {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    font: 400 0.82rem/1.9 var(--mono); padding: 18px 20px;
+    box-shadow: 0 18px 40px -28px rgba(60, 40, 20, 0.45);
+  }
+  .console .head { display: flex; justify-content: space-between; color: var(--muted); border-bottom: 1px dashed var(--line); padding-bottom: 10px; margin-bottom: 10px; }
+  .console .row { display: flex; justify-content: space-between; gap: 12px; }
+  .console .k { color: var(--muted); }
+  .pill { font: 500 0.72rem var(--mono); padding: 1px 9px; border-radius: 999px; }
+  .pill.run { background: var(--ok-soft); color: var(--ok); }
+  .pill.pend { background: var(--accent-soft); color: var(--warn); }
 
-        .nav-links li {
-            margin: 0 1rem;
-        }
+  /* Sections */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  .label { font: 500 0.78rem var(--mono); color: var(--accent); }
+  h2 { font: 400 clamp(1.7rem, 3.4vw, 2.3rem)/1.2 var(--serif); letter-spacing: -0.01em; margin: 8px 0 28px; }
 
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-        }
+  /* Experience timeline */
+  .job { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 18px 0; }
+  .job + .job { border-top: 1px dashed var(--line); }
+  .when { font: 400 0.82rem var(--mono); color: var(--muted); padding-top: 3px; }
+  .job h3 { font: 600 1.05rem var(--sans); }
+  .job .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 10px; }
+  .job ul { list-style: none; }
+  .job li { position: relative; padding-left: 18px; margin: 6px 0; }
+  .job li::before { content: "›"; position: absolute; left: 0; color: var(--accent); font-weight: 600; }
 
-        /* Hero Section */
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(to right, #6a11cb, #2575fc);
-            color: white;
-            text-align: center;
-        }
+  /* Projects as resources */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .res {
+    display: flex; flex-direction: column; gap: 10px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px;
+    text-decoration: none; transition: border-color .2s, transform .2s;
+  }
+  .res:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .res .top { display: flex; justify-content: space-between; align-items: center; font: 400 0.75rem var(--mono); color: var(--muted); }
+  .res h3 { font: 600 1.25rem var(--serif); }
+  .res p { color: var(--muted); font-size: 0.95rem; flex: 1; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack span { font: 400 0.72rem var(--mono); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; }
 
-        .hero-img {
-            width: 200px; /* Increased profile picture size */
-            border-radius: 50%;
-            margin-bottom: 0.5rem; /* Reduced gap */
-        }
+  /* Toolkit */
+  .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .tools h3 { font: 500 0.78rem var(--mono); color: var(--muted); text-transform: lowercase; margin-bottom: 8px; }
+  .tools p { font-size: 0.98rem; }
 
-        .hero-name {
-            font-size: 2.5rem;
-            margin: 0;
-        }
+  /* Education + certs */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .two h3 { font: 600 1.05rem var(--sans); margin-bottom: 4px; }
+  .two .sub { color: var(--muted); font-size: 0.92rem; }
+  .certs { list-style: none; }
+  .certs li { padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 0.95rem; }
+  .certs a { text-decoration-color: var(--accent); text-underline-offset: 3px; }
 
-        .hero-desc {
-            font-size: 1.2rem;
-            margin: 0;
-        }
+  /* Contact */
+  .contact { text-align: center; padding: 88px 0; }
+  .contact h2 { font-size: clamp(2rem, 4.6vw, 3.2rem); }
+  .contact .lede { margin: 0 auto; }
+  .contact .cta { justify-content: center; }
 
-        /* About Section */
-        .about-section {
-            padding: 2rem;
-            text-align: center;
-            background: white;
-        }
+  footer { border-top: 1px solid var(--line); padding: 24px 0; font: 400 0.78rem var(--mono); color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
-        /* Education Section */
-      .education-section {
-            padding: 2rem;
-            background: #f9f9f9;
-            text-align: center;
-        }
+  /* Reveal */
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
 
-        /* Skills Section */
-        .skills-section {
-            padding: 2rem;
-            background: #f9f9f9;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 1rem;
-        }
-
-        .skill-card {
-            background: #6a11cb;
-            color: white;
-            padding: 1rem;
-            text-align: center;
-            border-radius: 8px;
-            transition: transform 0.3s;
-        }
-
-        .skill-card:hover {
-            transform: scale(1.1);
-        }
-
-        /* Projects Section */
-        .projects-section {
-            padding: 2rem;
-            background: #ffffff;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1rem;
-        }
-
-        .project-card {
-            background: #2575fc;
-            color: white;
-            padding: 1.5rem;
-            text-align: center;
-            border-radius: 8px;
-            transition: transform 0.3s;
-            cursor: pointer;
-        }
-
-        .project-card:hover {
-            transform: scale(1.05);
-        }
-
-        /* Contact Section */
-        .contact-section {
-            padding: 2rem;
-            text-align: center;
-            background: #6a11cb;
-            color: white;
-        }
-
-        /* Certifications Section */
-        .certifications-section {
-            padding: 2rem;
-            text-align: center;
-            background: #f9f9f9;
-        }
-
-        .certification-item {
-            font-size: 1.2rem; /* Increased font size */
-            font-weight: bold; /* Made bold */
-            cursor: pointer; /* Pointer on hover */
-            color: #0000EE; /* Light blue color */
-            text-decoration: underline; /* Underline for links */
-        }
-
-        /* Footer */
-        .footer {
-            background: #333;
-            color: white;
-            text-align: center;
-            padding: 1rem;
-            position: relative;
-        }
-
-        /* Custom Styles for Links */
-        .contact-section a {
-            color: lightblue; /* Changed color to light blue for LinkedIn and GitHub links */
-            text-decoration: none;
-        }
-
-        /* Scroll Animations */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-        }
-
-        .fade-in.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding: 56px 0 48px; }
+    .grid { grid-template-columns: 1fr; }
+    .tools { grid-template-columns: 1fr 1fr; }
+    .two { grid-template-columns: 1fr; }
+    .job { grid-template-columns: 1fr; gap: 4px; }
+    nav { gap: 14px; }
+  }
+  @media (max-width: 520px) {
+    nav a:nth-child(n+4) { display: none; }
+    nav { gap: 12px; }
+    .console { font-size: 0.76rem; }
+    .wrap { padding: 0 16px; }
+  }
+</style>
 </head>
 <body>
 
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="nav-logo">Shifa Imun</div>
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#certifications">Certifications</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">shifa<span>.</span>imun</a>
+    <nav>
+      <a href="#work">work</a>
+      <a href="#experience">experience</a>
+      <a href="#toolkit">toolkit</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
     </nav>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <img src="https://res.cloudinary.com/dd0o9sf5m/image/upload/v1726404024/shifa_t1svau.jpg" alt="Picture" class="hero-img">
-        <h1 class="hero-name">Shifa Imun</h1>
-        <p class="hero-desc">Computer Science Student | Web Developer | Machine Learning Enthusiast</p>
-    </section>
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <span class="tag"><span class="dot"></span>Software Engineer at Tower Cloud · Hyderabad</span>
+      <h1>I build the screens people click, <em>and everything behind them.</em></h1>
+      <p class="lede">Full-stack engineer at a public cloud startup. I take features from pricing logic and APIs to the console customers use to run virtual machines, Kubernetes, databases and storage.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn" href="https://github.com/ShifaImun" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/shifa-imun/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
 
-    <!-- About Section -->
-    <section id="about" class="about-section fade-in">
-        <h2>About Me</h2>
-        <p>
-            I'm a Computer Science Engineering student, passionate about developing applications and solving real-world problems. I love web development and learning about AI and machine learning.
-        </p>
-    </section>
+    <div class="console" aria-label="Profile shown as a cloud resource">
+      <div class="head"><span>resource / shifa-imun</span><span id="status" class="pill pend">pending</span></div>
+      <div class="row"><span class="k">role</span><span>full-stack engineer</span></div>
+      <div class="row"><span class="k">region</span><span>hyderabad, india</span></div>
+      <div class="row"><span class="k">frontend</span><span>react · next.js · ts</span></div>
+      <div class="row"><span class="k">backend</span><span>node · express · go</span></div>
+      <div class="row"><span class="k">platform</span><span>docker · k8s · helm</span></div>
+      <div class="row"><span class="k">uptime</span><span>intern → full-time, 12 mo</span></div>
+    </div>
+  </div>
 
-   <section id="education" class="education-section fade-in">
-        <h2>Education</h2>
-        <p><strong>Bachelor of Technology in Computer Science Engineering, SR University, Hasanparthy</strong></p>
-        <p>CGPA: 9.69</p>
-        <p>Expected Graduation: 2026</p>
+  <section id="work">
+    <div class="wrap">
+      <span class="label">01 / work</span>
+      <h2>Projects, from idea to running system</h2>
+      <div class="grid">
+        <a class="res reveal" href="https://github.com/ShifaImun/S3Gallery" target="_blank" rel="noopener">
+          <div class="top"><span>storage</span><span class="pill run">running</span></div>
+          <h3>S3 Gallery</h3>
+          <p>A media platform on S3-compatible storage. Uploads go straight to storage with presigned URLs, so files never touch the app server. Drag-and-drop batches, previews, sorting, trash and restore.</p>
+          <div class="stack"><span>Next.js</span><span>TypeScript</span><span>S3 SDK</span><span>MinIO</span><span>Docker</span></div>
+        </a>
+        <a class="res reveal" href="https://github.com/ShifaImun/document-organizer" target="_blank" rel="noopener">
+          <div class="top"><span>ai / realtime</span><span class="pill run">running</span></div>
+          <h3>Document Analyzer</h3>
+          <p>Upload a document and get entities, sentiment and keyword tags, with live progress over WebSockets. A Node API hands work to a Python NLP service; files go to S3, results to MongoDB.</p>
+          <div class="stack"><span>Next.js</span><span>Express</span><span>Python</span><span>Socket.IO</span><span>MongoDB</span><span>PostgreSQL</span></div>
+        </a>
+        <a class="res reveal" href="https://github.com/ShifaImun/chat-app" target="_blank" rel="noopener">
+          <div class="top"><span>realtime</span><span class="pill run">running</span></div>
+          <h3>Real-time Chat</h3>
+          <p>Room-based messaging. Join with a name, send and receive instantly, and see recent history when you arrive. Messages persist in MongoDB Atlas.</p>
+          <div class="stack"><span>Node.js</span><span>Express</span><span>Socket.IO</span><span>MongoDB</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
 
-        <h3><strong>Intermediate</strong></h3>
-        <p>Completed in SR Edu Centre, Hanamkonda in MPC stream .</p>
-        <p>Percentage: 97.4 </p>
-        <h3><strong>School</strong></h3>
-        <p>Completed Schooling in St. Ann's High School.</p>
-         <p>GPA: 10.0</p>
-    </section>
+  <section id="experience">
+    <div class="wrap">
+      <span class="label">02 / experience</span>
+      <h2>Where I've been shipping</h2>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills-section fade-in">
-        <h2>Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-card">HTML</div>
-            <div class="skill-card">CSS</div>
-            <div class="skill-card">C</div>
-            <div class="skill-card">JavaScript</div>
-            <div class="skill-card">Python</div>
-            <div class="skill-card">Machine Learning</div>
-            <div class="skill-card">Java</div>
+      <div class="job reveal">
+        <div class="when">aug 2025 – now</div>
+        <div>
+          <h3>Software Engineer, Tower Cloud</h3>
+          <p class="sub">Pascalcase Software Pvt Ltd · joined as SDE intern (Aug 2025 – Jul 2026)</p>
+          <ul>
+            <li>Built customer-console features in React, TypeScript and Next.js to provision and manage VMs, managed Kubernetes, databases, storage, functions and queues.</li>
+            <li>Owned storage-tier (SKU) selection end to end, with live pricing and wallet-balance checks before anything is provisioned.</li>
+            <li>Added real-time provisioning notifications with Socket.IO, so users watch resources move from pending to running without refreshing.</li>
+            <li>Built single sign-on (OIDC) hand-off, redirect-loop recovery and automatic token refresh so users stay signed in.</li>
+            <li>Designed a multi-tenant support-ticketing backend (Node.js, Express, MongoDB, JWT, Socket.IO, Microsoft Entra ID sync).</li>
+            <li>Rebuilt the company website and pricing pages in Next.js with Contentful CMS, SEO and security headers.</li>
+          </ul>
         </div>
-    </section>
+      </div>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects-section fade-in">
-        <h2>Projects</h2>
-        <div class="projects-grid">
-            <div class="project-card" onclick="window.open('https://github.com/ShifaImun/My-Portfolio', '_blank')">
-                <h3>Portfolio Website</h3>
-                <p>A personal portfolio to showcase my skills and projects.</p>
-            </div>
-            <div class="project-card" onclick="window.open('https://github.com/ShifaImun/Rainfall-Prediction-Using-Machine-Learning-A-Comparative-Analysis-of-Classifier-Performance', '_blank')">
-                <h3>Machine Learning Model</h3>
-                <p>A predictive model for analyzing rainfall using Python.It predicts rainfall categories using weather features like temperature, humidity, and wind speed. Three classifiers—Logistic Regression, XGBoost, and SVM—are compared, with XGBoost performing best. The full ML pipeline is detailed in this repository.</p>
-            </div>
-            <div class="project-card" onclick="window.open('https://github.com/ShifaImun/Inventory-Management-System', '_blank')">
-                <h3>Inventory Management System</h3>
-                <p>A fully functional inventory system built with C language.It allows the users to perform various inventory management tasks. (Adding new items to the inventory, updating existing items, deleting items, and viewing the current inventory status).</p>
-            </div>
-<div class="project-card" onclick="window.open('https://github.com/ShifaImun/Smart-System-Display-Arduino-Uno-2.4-TFT-touchscreen-display', '_blank')">
-
-                        <h3>Smart System Display </h3>
-                <p>Designed and developed a Smart System Display using an Arduino and 2.4” TFT touchscreen display. Arduino-driven 2.4" TFT touchscreen for interactive control and real-time data display. Enables smart system functionality with touch-based input for automation tasks. Customizable graphical interface for versatile application.</p>
-            </div>
+      <div class="job reveal">
+        <div class="when">may – jul 2024</div>
+        <div>
+          <h3>Summer Research Intern, NIT Warangal</h3>
+          <p class="sub">AgroCare</p>
+          <ul>
+            <li>Built a Flutter and Firebase app that streams live sensor data (temperature, humidity, air quality, rain) to farmers.</li>
+          </ul>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
+  <section id="toolkit">
+    <div class="wrap">
+      <span class="label">03 / toolkit</span>
+      <h2>What I reach for</h2>
+      <div class="tools reveal">
+        <div><h3>frontend</h3><p>TypeScript, React, Next.js, Tailwind CSS, Socket.IO</p></div>
+        <div><h3>backend &amp; data</h3><p>Node.js, Express, Go, Python, PostgreSQL, MongoDB, MySQL, Redis, RabbitMQ</p></div>
+        <div><h3>platform</h3><p>Docker, Kubernetes, Helm, AWS (Academy), Git</p></div>
+        <div><h3>auth, testing &amp; ai</h3><p>OAuth2 / OIDC, JWT, Microsoft Entra ID, Playwright, Claude Code</p></div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Certifications Section -->
-    <section id="certifications" class="certifications-section fade-in">
-        <h2>Certifications</h2>
-        <p class="certification-item" onclick="window.open('https://courses.edx.org/certificates/1f79474e63b943619f57f1b30b76ba39', '_blank')">IBM: Data Structures & Algorithms Using C++</p>
-        <p class="certification-item" onclick="window.open('https://courses.edx.org/certificates/e5a2f57ab1fb4aeb966ea19efc2c0d4b', '_blank')">IBM: Introduction to Web Development with HTML5, CSS3, and JavaScript</p>
-<p class="certification-item" onclick="window.open('https://www.coursera.org/account/accomplishments/specialization/certificate/RBZYECBUXE7F', '_blank')">Codio: Introduction to Operating
-Systems</p>
+  <section id="education">
+    <div class="wrap">
+      <span class="label">04 / education</span>
+      <h2>Learning, on paper</h2>
+      <div class="two reveal">
+        <div>
+          <h3>B.Tech, Computer Science &amp; Engineering (CS &amp; AI)</h3>
+          <p class="sub">SR University · 2022 – 2026 · GPA 9.53/10 · Top 5% academic award</p>
+        </div>
+        <ul class="certs">
+          <li><a href="https://www.credly.com/users/shifa-imun" target="_blank" rel="noopener">AWS Academy Graduate</a>: Cloud Foundations, Web Application Builder, Data Pipeline Builder</li>
+          <li>IELTS Academic 7.0 (2026)</li>
+          <li><a href="https://courses.edx.org/certificates/1f79474e63b943619f57f1b30b76ba39" target="_blank" rel="noopener">IBM: Data Structures &amp; Algorithms</a></li>
+          <li><a href="https://coursera.org/verify/YMFZ2XSVPHM9" target="_blank" rel="noopener">Atlassian: Version Control with Git</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-<p class="certification-item" onclick="window.open('https://coursera.org/verify/LXWZ8LFDGM3W', '_blank')">Google: Introduction to Project Management</p>
-<p class="certification-item" onclick="window.open('https://coursera.org/verify/YMFZ2XSVPHM9', '_blank')">Atlassian University: Version Control with Git</p>
-<p class="certification-item" onclick="window.open('https://coursera.org/share/40c2b994c82e402035a80801875dd877','_blank')">IBM: Introduction to Artificial Intelligence</p>
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <span class="label">05 / contact</span>
+      <h2>Have something to build?</h2>
+      <p class="lede">A product flow, a full-stack app, an auth setup or a deployment. I'd love to hear about it.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:shifa.imun@gmail.com">shifa.imun@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/shifa-imun/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
 
+<footer>
+  <div class="wrap"><span>© 2026 Shifa Imun</span><span>status: <span style="color:var(--ok)">running</span></span></div>
+</footer>
 
-    </section>
+<script>
+  document.documentElement.classList.add('js');
+  // The profile "provisions": pending -> running, like a resource in the console.
+  const status = document.getElementById('status');
+  setTimeout(() => { status.textContent = 'running'; status.className = 'pill run'; }, 1400);
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section fade-in">
-        <h2>Contact Me</h2>
-        <p>If you want to get in touch, feel free to reach out via email or connect with me on social media.</p>
-        <p>Phone: <a href="#contactme">+91 7989300692</a></p> 
-        <p>Email: <a href="mailto:shifa.imun@gmail.com">shifa.imun@gmail.com</a></p>
-        <p>
-            <a href="https://www.linkedin.com/in/shifa-imun/" target="_blank">LinkedIn</a> |
-            <a href="https://github.com/ShifaImun" target="_blank">GitHub</a>
-            <a href="https://www.hackerrank.com/profile/shifa_imun" target="_blank">HackerRank</a>
-            <a href="https://www.credly.com/users/shifa-imun" target="_blank">Credly</a>
-
-
-          
-        </p>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <p>&copy; 2024 Shifa Imun. All rights reserved.</p>
-    </footer>
-
-    <script>
-        // Scroll animations
-        const sections = document.querySelectorAll('section');
-        const observerOptions = {
-            root: null,
-            threshold: 0.1
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                } else {
-                    entry.target.classList.remove('active');
-                }
-            });
-        }, observerOptions);
-
-        sections.forEach(section => {
-            observer.observe(section);
-        });
-    </script>
+  // Reveal sections as they scroll into view.
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  setTimeout(() => document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in')), 2500);
+</script>
 </body>
 </html>
