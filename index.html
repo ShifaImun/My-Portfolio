@@ -24,8 +24,7 @@
     --sans: "IBM Plex Sans", system-ui, sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, monospace;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
+  :root[data-theme="dark"] {
       --paper: #15120f;
       --card: #1e1a16;
       --ink: #f1ebe2;
@@ -36,7 +35,6 @@
       --ok: #5cc195;
       --ok-soft: #173126;
       --warn: #e0b24a;
-    }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -138,7 +136,11 @@
   .two .sub { color: var(--muted); font-size: 0.92rem; }
   .certs { list-style: none; }
   .certs li { padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 0.95rem; }
-  .certs a { text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .certs a { text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); padding-bottom: 1px; }
+  .certs a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .theme-btn { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; width: 32px; height: 32px; cursor: pointer; font-size: 0.9rem; margin-left: 18px; }
+  .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .bar-right { display: flex; align-items: center; }
 
   /* Contact */
   .contact { text-align: center; padding: 88px 0; }
@@ -178,13 +180,13 @@
 <header>
   <div class="wrap bar">
     <a class="brand" href="#top">shifa<span>.</span>imun</a>
-    <nav>
+    <div class="bar-right"><nav>
       <a href="#work">work</a>
       <a href="#experience">experience</a>
       <a href="#toolkit">toolkit</a>
       <a href="#education">education</a>
       <a href="#contact">contact</a>
-    </nav>
+    </nav><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme">☾</button></div>
   </div>
 </header>
 
@@ -324,6 +326,11 @@
 
 <script>
   document.documentElement.classList.add('js');
+  const root = document.documentElement, btn = document.getElementById('themeBtn');
+  const setTheme = (t) => { root.dataset.theme = t; btn.textContent = t === 'dark' ? '☀' : '☾'; btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); try { localStorage.setItem('theme', t); } catch (e) {} };
+  let saved = 'light'; try { saved = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  setTheme(saved);
+  btn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
   // The profile "provisions": pending -> running, like a resource in the console.
   const status = document.getElementById('status');
   setTimeout(() => { status.textContent = 'running'; status.className = 'pill run'; }, 1400);
